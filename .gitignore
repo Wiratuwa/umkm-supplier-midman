@@ -8,9 +8,23 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+# Builds
 dist
 dist-ssr
-*.local
+dist_electron
+builds/
+out/
+release/
+*.7z
+*.zip
+
+# Android
+android/.gradle
+android/app/build
+android/local.properties
+*.ap_
+*.dex
+*.jar
 
 # Editor directories and files
 .vscode/*
