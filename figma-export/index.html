@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suplai.com Design Showcase (Figma Export)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* ==========================================================================
+   LAYER 1: PRIMITIVE TOKENS (raw values)
+   ========================================================================== */
+:root {
+  /* Gray Scale */
+  --color-gray-50:  #F9FAFB;
+  --color-gray-100: #F3F4F6;
+  --color-gray-200: #E5E7EB;
+  --color-gray-300: #D1D5DB;
+  --color-gray-400: #9CA3AF;
+  --color-gray-500: #6B7280;
+  --color-gray-600: #4B5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1F2937;
+  --color-gray-900: #111827;
+
+  /* Brand Green Scale */
+  --color-green-50:  #F0FDF4;
+  --color-green-100: #DCFCE7;
+  --color-green-200: #BBF7D0;
+  --color-green-500: #22C55E;
+  --color-green-600: #16A34A;
+  --color-green-700: #006D44;
+  --color-green-800: #005a38;
+  --color-green-900: #00452B;
+
+  /* Status Colors */
+  --color-amber-50:  #FFFBEB;
+  --color-amber-100: #FEF3C7;
+  --color-amber-500: #F59E0B;
+  --color-amber-600: #D97706;
+  --color-red-50:    #FEF2F2;
+  --color-red-100:   #FEE2E2;
+  --color-red-500:   #EF4444;
+  --color-red-600:   #DC2626;
+
+  /* Spacing Scale - 4px base */
+  --space-1:  0.25rem;  /* 4px */
+  --space-2:  0.5rem;   /* 8px */
+  --space-3:  0.75rem;  /* 12px */
+  --space-4:  1rem;     /* 16px */
+  --space-5:  1.25rem;  /* 20px */
+  --space-6:  1.5rem;   /* 24px */
+  --space-8:  2rem;     /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+
+  /* Typography */
+  --font-size-xs:   0.75rem;    /* 12px */
+  --font-size-sm:   0.8125rem;  /* 13px */
+  --font-size-base: 0.875rem;   /* 14px */
+  --font-size-md:   0.9375rem;  /* 15px */
+  --font-size-lg:   1rem;       /* 16px */
+  --font-size-xl:   1.125rem;   /* 18px */
+  --font-size-2xl:  1.25rem;    /* 20px */
+  --font-size-3xl:  1.5rem;     /* 24px */
+
+  --font-weight-normal:   400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+  --font-weight-extrabold: 800;
+
+  --leading-tight:  1.25;
+  --leading-snug:   1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+
+  /* Radius */
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --radius-xl:   18px;
+  --radius-2xl:  24px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+
+  /* Motion */
+  --duration-fast:   150ms;
+  --duration-normal: 200ms;
+  --duration-slow:   300ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Z-Index */
+  --z-sticky: 100;
+  --z-modal:  200;
+}
+
+/* ==========================================================================
+   LAYER 2: SEMANTIC TOKENS (purpose-based)
+   ========================================================================== */
+:root {
+  /* Brand */
+  --color-primary:            var(--color-green-700);
+  --color-primary-hover:      var(--color-green-800);
+  --color-primary-active:     var(--color-green-900);
+  --color-primary-foreground: #ffffff;
+  --color-primary-subtle:     var(--color-green-50);
+  --color-primary-muted:      var(--color-green-100);
+
+  /* Backgrounds */
+  --color-background:         var(--color-gray-50);
+  --color-surface:            #ffffff;
+  --color-surface-raised:     #ffffff;
+
+  /* Borders */
+  --color-border:             var(--color-gray-200);
+  --color-border-strong:      var(--color-gray-300);
+
+  /* Foreground */
+  --color-foreground:         var(--color-gray-900);
+  --color-foreground-muted:   var(--color-gray-500);
+  --color-foreground-subtle:  var(--color-gray-400);
+
+  /* Secondary */
+  --color-secondary:          var(--color-gray-100);
+  --color-secondary-hover:    var(--color-gray-200);
+  --color-secondary-foreground: var(--color-gray-700);
+
+  /* Status */
+  --color-success:            var(--color-green-600);
+  --color-success-bg:         var(--color-green-50);
+  --color-success-muted:      var(--color-green-100);
+
+  --color-warning:            var(--color-amber-500);
+  --color-warning-bg:         var(--color-amber-50);
+  --color-warning-muted:      var(--color-amber-100);
+
+  --color-danger:             var(--color-red-600);
+  --color-danger-bg:          var(--color-red-50);
+  --color-danger-muted:       var(--color-red-100);
+
+  /* Ring / Focus */
+  --color-ring:               var(--color-green-700);
+
+  /* Page/App spacing */
+  --page-padding-x:           var(--space-5);
+  --page-padding-y:           var(--space-5);
+  --nav-height:               64px;
+  --header-height:            60px;
+}
+
+/* ==========================================================================
+   LAYER 3: COMPONENT TOKENS
+   ========================================================================== */
+:root {
+  /* Button */
+  --btn-height-sm:      32px;
+  --btn-height-default: 44px;
+  --btn-height-lg:      52px;
+  --btn-radius:         var(--radius-lg);
+  --btn-font:           var(--font-size-base);
+  --btn-font-weight:    var(--font-weight-semibold);
+
+  /* Input */
+  --input-height:       44px;
+  --input-radius:       var(--radius-md);
+  --input-border:       var(--color-border);
+  --input-bg:           var(--color-surface);
+  --input-font:         var(--font-size-base);
+
+  /* Card */
+  --card-radius:        var(--radius-xl);
+  --card-padding:       var(--space-4);
+  --card-border:        var(--color-border);
+  --card-shadow:        var(--shadow-xs);
+
+  /* Badge */
+  --badge-radius:       var(--radius-full);
+  --badge-font:         var(--font-size-xs);
+
+  /* Nav */
+  --nav-bg:             var(--color-surface);
+  --nav-border:         var(--color-border);
+  --nav-item-color:     var(--color-foreground-subtle);
+  --nav-item-active:    var(--color-primary);
+}
+
+/* ==========================================================================
+   RESET & BASE
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--color-gray-200);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  color: var(--color-foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: var(--leading-normal);
+}
+
+#root {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  background-color: var(--color-surface);
+  position: relative;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   SCREEN LAYOUT
+   ========================================================================== */
+.screen-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-background);
+  overflow: hidden;
+}
+
+.screen-container.surface {
+  background-color: var(--color-surface);
+}
+
+.scroll-content {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.scroll-content::-webkit-scrollbar { display: none; }
+.scroll-content { -ms-overflow-style: none; scrollbar-width: none; }
+
+.page-pad {
+  padding: var(--page-padding-y) var(--page-padding-x);
+}
+
+/* ==========================================================================
+   TYPOGRAPHY
+   ========================================================================== */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-tight);
+  color: var(--color-foreground);
+}
+
+.text-xs    { font-size: var(--font-size-xs); }
+.text-sm    { font-size: var(--font-size-sm); }
+.text-base  { font-size: var(--font-size-base); }
+.text-md    { font-size: var(--font-size-md); }
+.text-lg    { font-size: var(--font-size-lg); }
+.text-xl    { font-size: var(--font-size-xl); }
+.text-2xl   { font-size: var(--font-size-2xl); }
+.text-3xl   { font-size: var(--font-size-3xl); }
+
+.font-medium   { font-weight: var(--font-weight-medium); }
+.font-semibold { font-weight: var(--font-weight-semibold); }
+.font-bold     { font-weight: var(--font-weight-bold); }
+
+.text-muted   { color: var(--color-foreground-muted); }
+.text-subtle  { color: var(--color-foreground-subtle); }
+.text-primary { color: var(--color-primary); }
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--btn-height-default);
+  padding: 0 var(--space-5);
+  border-radius: var(--btn-radius);
+  font-size: var(--btn-font);
+  font-weight: var(--btn-font-weight);
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  transition: background-color var(--duration-fast) var(--ease-in-out),
+              box-shadow var(--duration-fast) var(--ease-in-out),
+              transform var(--duration-fast) var(--ease-out);
+  text-decoration: none;
+  white-space: nowrap;
+  width: 100%;
+}
+
+.btn:active { transform: scale(0.98); }
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+.btn-primary:hover { background-color: var(--color-primary-hover); box-shadow: var(--shadow-md); }
+.btn-primary:active { background-color: var(--color-primary-active); }
+
+.btn-secondary {
+  background-color: var(--color-secondary);
+  color: var(--color-secondary-foreground);
+}
+.btn-secondary:hover { background-color: var(--color-secondary-hover); }
+
+.btn-outline {
+  background-color: transparent;
+  border: 1.5px solid var(--color-border-strong);
+  color: var(--color-foreground);
+}
+.btn-outline:hover { background-color: var(--color-secondary); }
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--color-primary);
+}
+.btn-ghost:hover { background-color: var(--color-primary-subtle); }
+
+.btn-danger {
+  background-color: transparent;
+  border: 1.5px solid var(--color-danger);
+  color: var(--color-danger);
+}
+.btn-danger:hover { background-color: var(--color-danger-bg); }
+
+.btn-sm {
+  height: var(--btn-height-sm);
+  padding: 0 var(--space-3);
+  font-size: var(--font-size-xs);
+  border-radius: var(--radius-md);
+}
+
+.btn-lg {
+  height: var(--btn-height-lg);
+  font-size: var(--font-size-lg);
+}
+
+/* ==========================================================================
+   INPUTS
+   ========================================================================== */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.form-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-foreground);
+}
+
+.form-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.input {
+  height: var(--input-height);
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--input-border);
+  border-radius: var(--input-radius);
+  font-size: var(--input-font);
+  font-family: inherit;
+  color: var(--color-foreground);
+  background-color: var(--input-bg);
+  width: 100%;
+  outline: none;
+  transition: border-color var(--duration-fast) var(--ease-in-out),
+              box-shadow var(--duration-fast) var(--ease-in-out);
+}
+
+.input:hover { border-color: var(--color-border-strong); }
+
+.input:focus {
+  border-color: var(--color-ring);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-ring) 15%, transparent);
+}
+
+.input::placeholder { color: var(--color-foreground-subtle); }
+
+.input-icon-wrap {
+  position: relative;
+}
+
+.input-icon-wrap .input { padding-left: var(--space-10); }
+.input-icon-left {
+  position: absolute;
+  left: var(--space-4);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-foreground-subtle);
+  pointer-events: none;
+}
+
+.input-icon-right {
+  position: absolute;
+  right: var(--space-4);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-foreground-subtle);
+  cursor: pointer;
+}
+
+/* Search Input */
+.search-input-wrap {
+  position: relative;
+  margin-bottom: var(--space-5);
+}
+.search-input-wrap .input {
+  background-color: var(--color-background);
+  border-color: transparent;
+  padding-left: var(--space-10);
+  height: 46px;
+  border-radius: var(--radius-xl);
+}
+.search-input-wrap .input:focus { background-color: var(--color-surface); border-color: var(--color-ring); }
+
+/* ==========================================================================
+   CARDS
+   ========================================================================== */
+.card {
+  background-color: var(--color-surface);
+  border-radius: var(--card-radius);
+  border: 1px solid var(--card-border);
+  padding: var(--card-padding);
+  box-shadow: var(--card-shadow);
+}
+
+.card-interactive {
+  cursor: pointer;
+  transition: box-shadow var(--duration-fast) var(--ease-out),
+              transform var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast);
+}
+.card-interactive:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+  border-color: var(--color-border-strong);
+}
+.card-interactive:active { transform: translateY(0); box-shadow: var(--card-shadow); }
+
+/* ==========================================================================
+   BADGES
+   ========================================================================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: var(--badge-radius);
+  font-size: var(--badge-font);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.badge-primary   { background: var(--color-primary-muted); color: var(--color-primary); }
+.badge-success   { background: var(--color-success-muted); color: var(--color-success); }
+.badge-warning   { background: var(--color-warning-muted); color: var(--color-amber-600); }
+.badge-danger    { background: var(--color-danger-muted);  color: var(--color-danger); }
+.badge-solid     { background: var(--color-primary); color: var(--color-primary-foreground); }
+.badge-neutral   { background: var(--color-secondary); color: var(--color-foreground-muted); }
+
+/* ==========================================================================
+   DIVIDER
+   ========================================================================== */
+.divider {
+  height: 1px;
+  background-color: var(--color-border);
+  margin: var(--space-4) 0;
+}
+
+/* ==========================================================================
+   SECTION HEADER
+   ========================================================================== */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+
+.section-title {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-foreground);
+}
+
+.section-action {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   FILTER CHIPS
+   ========================================================================== */
+.chip-scroll {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding-bottom: var(--space-1);
+  margin-bottom: var(--space-5);
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.chip-scroll::-webkit-scrollbar { display: none; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-foreground-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--duration-fast) var(--ease-in-out);
+  flex-shrink: 0;
+}
+
+.chip:hover { border-color: var(--color-primary); color: var(--color-primary); background: var(--color-primary-subtle); }
+
+.chip.active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+/* ==========================================================================
+   STAT CARDS
+   ========================================================================== */
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.stat-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+}
+
+.stat-label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-foreground-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-1);
+}
+
+.stat-value {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--color-foreground);
+  line-height: 1;
+}
+
+.stat-value.primary { color: var(--color-primary); }
+
+/* ==========================================================================
+   LIST ITEMS
+   ========================================================================== */
+.list-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: background-color var(--duration-fast);
+}
+.list-item:last-child { border-bottom: none; }
+.list-item:hover { background-color: var(--color-background); }
+
+.list-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: var(--color-background);
+}
+
+/* ==========================================================================
+   AVATAR
+   ========================================================================== */
+.avatar {
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.avatar-sm  { width: 32px; height: 32px; }
+.avatar-md  { width: 40px; height: 40px; }
+.avatar-lg  { width: 56px; height: 56px; }
+.avatar-xl  { width: 80px; height: 80px; }
+
+/* ==========================================================================
+   BOOKMARK BUTTON & ANIMATION
+   ========================================================================== */
+.bookmark-btn {
+  background: var(--color-secondary);
+  color: var(--color-foreground-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: background var(--duration-fast), color var(--duration-fast), border-color var(--duration-fast);
+}
+.bookmark-btn:hover {
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.bookmark-btn.bookmark-saved {
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+@keyframes bookmark-bounce {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.4) rotate(-8deg); }
+  60%  { transform: scale(0.9) rotate(4deg); }
+  80%  { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+.bookmark-btn.bookmark-animating {
+  animation: bookmark-bounce 0.55s var(--ease-out) forwards;
+}
+
+/* Toast */
+.bookmark-toast {
+  position: absolute;
+  top: -36px;
+  right: 0;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-md);
+  white-space: nowrap;
+  animation: toast-in-out 2.2s var(--ease-out) forwards;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@keyframes toast-in-out {
+  0%   { opacity: 0; transform: translateY(6px) scale(0.9); }
+  15%  { opacity: 1; transform: translateY(0) scale(1); }
+  75%  { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-4px) scale(0.95); }
+}
+
+/* ==========================================================================
+   CHAT OVERLAY
+   ========================================================================== */
+.chat-overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(3px);
+  z-index: calc(var(--z-modal) + 10);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: fade-in 0.2s ease;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.chat-overlay {
+  width: 100%;
+  max-width: 430px;
+  height: 82vh;
+  background: var(--color-surface);
+  border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slide-up 0.3s var(--ease-out);
+  box-shadow: 0 -8px 40px rgba(0,0,0,0.18);
+}
+
+@keyframes slide-up {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  gap: var(--space-3);
+  background: var(--color-surface);
+  flex-shrink: 0;
+}
+
+.chat-close-btn {
+  width: 32px; height: 32px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: transparent;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  color: var(--color-foreground-muted);
+  flex-shrink: 0;
+  transition: background var(--duration-fast);
+}
+.chat-close-btn:hover { background: var(--color-secondary); }
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.chat-messages::-webkit-scrollbar { display: none; }
+
+.chat-bubble-row {
+  display: flex;
+  flex-direction: column;
+  max-width: 78%;
+  animation: bubble-appear 0.2s var(--ease-out);
+}
+@keyframes bubble-appear {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.chat-bubble-row.me   { align-self: flex-end; align-items: flex-end; }
+.chat-bubble-row.other { align-self: flex-start; align-items: flex-start; }
+
+.chat-sender-name {
+  font-size: 10px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-foreground-muted);
+  margin-bottom: 3px;
+  padding-left: 2px;
+}
+
+.chat-bubble {
+  padding: 9px 13px;
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-sm);
+  line-height: var(--leading-relaxed);
+  word-break: break-word;
+}
+.bubble-me {
+  background: var(--color-primary);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+.bubble-other {
+  background: var(--color-secondary);
+  color: var(--color-foreground);
+  border-bottom-left-radius: 4px;
+  border: 1px solid var(--color-border);
+}
+
+.chat-time {
+  font-size: 10px;
+  color: var(--color-foreground-subtle);
+  margin-top: 3px;
+  padding: 0 2px;
+}
+
+/* Template panel */
+.template-panel {
+  background: var(--color-background);
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 180px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+.template-panel-title {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-foreground-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-1);
+}
+.template-chip {
+  text-align: left;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  font-size: var(--font-size-sm);
+  font-family: inherit;
+  cursor: pointer;
+  color: var(--color-foreground);
+  transition: border-color var(--duration-fast), background var(--duration-fast);
+  width: 100%;
+}
+.template-chip:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+}
+
+/* Input bar */
+.chat-input-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  flex-shrink: 0;
+  padding-bottom: max(var(--space-3), env(safe-area-inset-bottom));
+}
+.chat-template-btn {
+  width: 36px; height: 36px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: transparent;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  color: var(--color-foreground-muted);
+  flex-shrink: 0;
+  transition: background var(--duration-fast);
+}
+.chat-template-btn:hover { background: var(--color-secondary); }
+.chat-input {
+  flex: 1;
+  height: 38px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: 0 var(--space-4);
+  font-size: var(--font-size-sm);
+  font-family: inherit;
+  color: var(--color-foreground);
+  background: var(--color-background);
+  outline: none;
+  transition: border-color var(--duration-fast);
+}
+.chat-input:focus { border-color: var(--color-ring); }
+.chat-input::placeholder { color: var(--color-foreground-subtle); }
+.chat-send-btn {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  border: none;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  color: #fff;
+  flex-shrink: 0;
+  transition: background var(--duration-fast), transform var(--duration-fast);
+}
+.chat-send-btn:hover:not(:disabled) { background: var(--color-primary-hover); }
+.chat-send-btn:active:not(:disabled) { transform: scale(0.93); }
+.chat-send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ==========================================================================
+   SAVED REQUESTS PANEL
+   ========================================================================== */
+.saved-panel-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(3px);
+  z-index: calc(var(--z-modal) + 10);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: fade-in 0.2s ease;
+}
+
+.saved-panel {
+  width: 100%;
+  max-width: 430px;
+  max-height: 75vh;
+  background: var(--color-surface);
+  border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slide-up 0.3s var(--ease-out);
+  box-shadow: 0 -8px 40px rgba(0,0,0,0.15);
+}
+
+.saved-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.saved-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
+}
+.saved-item:hover { border-color: var(--color-border-strong); box-shadow: var(--shadow-sm); }
+
+.saved-item-action {
+  width: 30px; height: 30px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: transparent;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  color: var(--color-foreground-muted);
+  transition: background var(--duration-fast), color var(--duration-fast), border-color var(--duration-fast);
+}
+.saved-item-action:hover { background: var(--color-primary-subtle); color: var(--color-primary); border-color: var(--color-primary); }
+.saved-item-action.danger:hover { background: var(--color-danger-bg); color: var(--color-danger); border-color: var(--color-danger); }
+
+  </style>
+  <style>
+    /* Showcase specific styling (Figma Canvas Look) */
+    body { 
+      background-color: #1e1e1e; 
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 20px 20px;
+      margin: 0;
+      padding: 60px; 
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .showcase-header { margin-bottom: 60px; color: #fff; }
+    .showcase-container { 
+      display: flex; gap: 80px; padding-bottom: 60px; overflow-x: auto; align-items: flex-start;
+    }
+    .screen-preview { display: flex; flex-direction: column; gap: 20px; flex-shrink: 0; }
+    .screen-label { 
+      font-weight: 800; font-size: 20px; color: #fff; text-transform: uppercase; 
+      letter-spacing: 0.1em; text-align: center; background: rgba(0,0,0,0.5); 
+      padding: 10px; border-radius: 8px; 
+    }
+    .mock-phone { 
+      width: 430px; height: 932px; background: #fff; overflow: hidden; 
+      box-shadow: 0 0 0 2px #333, 0 30px 60px rgba(0,0,0,0.5); position: relative; 
+    }
+    .mock-phone #root { width: 100%; max-width: 100%; height: 100%; box-shadow: none; margin: 0; }
+    .mock-phone .screen-container { height: 100%; }
+    ::-webkit-scrollbar { height: 12px; width: 12px; }
+    ::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.4); }
+    i[data-lucide] { display: inline-flex; align-items: center; justify-content: center; }
+    svg.lucide { width: 100%; height: 100%; }
+  </style>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="showcase-header">
+    <h1 style="font-size: 36px; margin: 0 0 10px 0;">Design Export to Figma</h1>
+    <p style="color: #aaa; margin: 0; font-size: 16px;">Gunakan plugin <b>html.to.design</b>. Semua desain dan sub-desain (termasuk header, footer, & profil lengkap) tersedia.</p>
+  </div>
+
+  <div class="showcase-container">
+
+    <!-- 1. LOGIN SCREEN -->
+    <div class="screen-preview">
+      <div class="screen-label">1. LOGIN MENU</div>
+      <div class="mock-phone">
+        <div id="root">
+          <div class="screen-container surface" style="height: 100vh; overflow-y: auto;">
+            <div style="padding: var(--space-8) var(--page-padding-x); display: flex; flex-direction: column; min-height: 100vh;">
+              <div style="margin-bottom: var(--space-10); margin-top: var(--space-6);">
+                <div style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: var(--radius-lg); border: 1.5px solid var(--color-border); background: var(--color-surface);">
+                  <div style="width: 28px; height: 28px; border-radius: 8px; background: var(--color-primary); display: flex; align-items: center; justify-content: center;">
+                    <i data-lucide="smartphone" style="width:16px; height:16px; color:white; stroke-width:2.5px;"></i>
+                  </div>
+                  <span style="font-size: var(--font-size-lg); font-weight: var(--font-weight-extrabold); color: var(--color-primary); letter-spacing: -0.02em;">
+                    Suplai<span style="color: var(--color-foreground);">.com</span>
+                  </span>
+                </div>
+              </div>
+              <div style="margin-bottom: var(--space-8);">
+                <h1 style="font-size: var(--font-size-3xl); margin-bottom: var(--space-2); letter-spacing: -0.02em;">Selamat datang<br>kembali 👋</h1>
+                <p style="font-size: var(--font-size-base); color: var(--color-foreground-muted); line-height: var(--leading-relaxed);">Masuk ke akun Anda untuk melanjutkan kelola rantai pasok.</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email atau Nomor HP</label>
+                <div class="input-icon-wrap"><input type="text" class="input" placeholder="nama@perusahaan.com" value="user"></div>
+              </div>
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label class="form-label">Kata Sandi</label>
+                  <span style="font-size: var(--font-size-sm); color: var(--color-primary); font-weight: var(--font-weight-semibold);">Lupa Sandi?</span>
+                </div>
+                <div class="input-icon-wrap">
+                  <input type="password" class="input" style="padding-right: var(--space-10);" placeholder="••••••••" value="123">
+                  <div class="input-icon-right"><i data-lucide="eye" style="width:16px; height:16px;"></i></div>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-5);">
+                <input type="checkbox" checked style="accent-color: var(--color-primary); width: 15px; height: 15px;">
+                <label style="font-size: var(--font-size-sm); color: var(--color-foreground-muted);">Ingat saya di perangkat ini</label>
+              </div>
+              <button class="btn btn-primary btn-lg" style="margin-bottom: var(--space-4);">Masuk ke Akun</button>
+              <div style="display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-4);">
+                <div class="divider" style="flex: 1; margin: 0;"></div>
+                <span style="font-size: var(--font-size-xs); color: var(--color-foreground-subtle);">atau lanjutkan dengan</span>
+                <div class="divider" style="flex: 1; margin: 0;"></div>
+              </div>
+              <button class="btn btn-outline" style="gap: var(--space-3); margin-bottom: auto;">
+                <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" style="width: 18px; height: 18px;"> Lanjutkan dengan Google
+              </button>
+              <p style="text-align: center; font-size: var(--font-size-sm); color: var(--color-foreground-muted); margin-top: var(--space-8); margin-bottom: var(--space-5);">
+                Belum punya akun? <span style="color: var(--color-primary); font-weight: var(--font-weight-semibold);">Daftar Sekarang</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. ROLE SELECTION -->
+    <div class="screen-preview">
+      <div class="screen-label">2. PILIH PERAN</div>
+      <div class="mock-phone">
+        <div id="root">
+          <div class="screen-container surface" style="height: 100vh; overflow-y: auto;">
+            <div style="padding: var(--space-8) var(--page-padding-x); display: flex; flex-direction: column; min-height: 100vh;">
+              <div style="text-align: center; margin-bottom: var(--space-8); margin-top: var(--space-6);">
+                <div style="width: 64px; height: 64px; border-radius: 20px; background: var(--color-primary); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-5) auto; box-shadow: 0 8px 24px color-mix(in srgb, var(--color-primary) 30%, transparent);">
+                  <i data-lucide="smartphone" style="width:32px; height:32px; color:white; stroke-width:2px;"></i>
+                </div>
+                <h1 style="font-size: var(--font-size-2xl); letter-spacing: -0.02em; margin-bottom: var(--space-2);">Pilih Peran Anda</h1>
+                <p style="font-size: var(--font-size-base); color: var(--color-foreground-muted); line-height: var(--leading-relaxed);">Kami akan menyesuaikan pengalaman Anda berdasarkan peran yang dipilih.</p>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: var(--space-3); margin-bottom: var(--space-5);">
+                <div class="card card-interactive" style="padding: var(--space-5); border: 1.5px solid var(--color-border);">
+                  <div style="display: flex; align-items: flex-start; gap: var(--space-4);">
+                    <div style="width: 48px; height: 48px; border-radius: var(--radius-lg); background: var(--color-primary-subtle); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                      <i data-lucide="store" style="width:22px; height:22px; color:var(--color-primary); stroke-width:2px;"></i>
+                    </div>
+                    <div style="flex: 1;">
+                      <div style="display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-1);">
+                        <h2 style="font-size: var(--font-size-lg); letter-spacing: -0.01em;">Saya UMKM</h2>
+                        <span class="badge badge-primary" style="font-size: 10px;">Pembeli</span>
+                      </div>
+                      <p style="font-size: var(--font-size-sm); color: var(--color-foreground-muted); line-height: var(--leading-relaxed);">Temukan dan hubungi supplier berkualitas untuk memenuhi kebutuhan stok bisnis Anda.</p>
+                    </div>
+                    <i data-lucide="arrow-right" style="width:18px; height:18px; color:var(--color-foreground-subtle); margin-top:4px;"></i>
+                  </div>
+                </div>
+                <div class="card card-interactive" style="padding: var(--space-5); border: 1.5px solid var(--color-border);">
+                  <div style="display: flex; align-items: flex-start; gap: var(--space-4);">
+                    <div style="width: 48px; height: 48px; border-radius: var(--radius-lg); background: var(--color-secondary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                      <i data-lucide="truck" style="width:22px; height:22px; color:var(--color-primary); stroke-width:2px;"></i>
+                    </div>
+                    <div style="flex: 1;">
+                      <div style="display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-1);">
+                        <h2 style="font-size: var(--font-size-lg); letter-spacing: -0.01em;">Saya Supplier</h2>
+                        <span class="badge badge-neutral" style="font-size: 10px;">Penyedia</span>
+                      </div>
+                      <p style="font-size: var(--font-size-sm); color: var(--color-foreground-muted); line-height: var(--leading-relaxed);">Perluas jangkauan distribusi produk Anda ke jaringan UMKM yang luas di seluruh Indonesia.</p>
+                    </div>
+                    <i data-lucide="arrow-right" style="width:18px; height:18px; color:var(--color-foreground-subtle); margin-top:4px;"></i>
+                  </div>
+                </div>
+              </div>
+              <p style="text-align: center; font-size: var(--font-size-sm); color: var(--color-foreground-muted); margin-bottom: var(--space-4);">
+                Sudah punya akun? <span style="color: var(--color-primary); font-weight: var(--font-weight-semibold);">Masuk di sini</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. UMKM FORUM -->
+    <div class="screen-preview">
+      <div class="screen-label">3. FORUM REQUEST (UMKM)</div>
+      <div class="mock-phone">
+        <div id="root">
+          <div class="screen-container">
+            <header class="header">
+              <div style="display: flex; align-items: center; gap: var(--space-3);">
+                <button class="header-btn" style="border: 1px solid var(--color-border);"><i data-lucide="menu" style="width:18px; height:18px; stroke-width:2px;"></i></button>
+                <span style="font-size: var(--font-size-xl); font-weight: var(--font-weight-extrabold); color: var(--color-primary); letter-spacing: -0.02em;">Suplai<span style="color: var(--color-foreground);">.com</span></span>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button class="header-btn" style="border: 1px solid var(--color-border);"><i data-lucide="bell" style="width:18px; height:18px; stroke-width:2px;"></i></button>
+                <img src="https://i.pravatar.cc/150?img=11" class="avatar avatar-sm" style="border: 2px solid var(--color-border);">
+              </div>
+            </header>
+            <div class="scroll-content">
+              <div class="page-pad">
+                <div style="margin-bottom: var(--space-4);">
+                  <h1 style="font-size: var(--font-size-2xl); letter-spacing: -0.02em; margin-bottom: 4px;">Forum Request</h1>
+                  <p style="font-size: var(--font-size-sm); color: var(--color-foreground-muted); line-height: var(--leading-relaxed);">Kelola permintaan stok barang Anda ke para supplier</p>
+                </div>
+                <button class="btn btn-primary" style="margin-bottom: var(--space-5);">
+                  <i data-lucide="plus-circle" style="width:17px; height:17px;"></i> Buat Request Baru
+                </button>
+                <div class="stat-grid" style="margin-bottom: var(--space-5); grid-template-columns: 1fr 1fr 1fr;">
+                  <div class="stat-card" style="background: var(--color-primary-subtle); border-color: var(--color-primary-muted);">
+                    <p class="stat-label" style="color: var(--color-primary);">Total Request</p><p class="stat-value primary">12</p>
+                  </div>
+                  <div class="stat-card"><p class="stat-label">Menunggu</p><p class="stat-value">8</p></div>
+                  <div class="stat-card" style="background: var(--color-success-bg); border-color: var(--color-success-muted);">
+                    <p class="stat-label" style="color: var(--color-success);">Selesai</p><p class="stat-value" style="color: var(--color-success);">4</p>
+                  </div>
+                </div>
+                <div class="section-header"><span class="section-title">Permintaan Terakhir</span><span class="section-action">Semua</span></div>
+                <div style="display: flex; flex-direction: column; gap: var(--space-3); padding-bottom: var(--space-5);">
+                  <div class="card card-interactive" style="padding: var(--space-4); display: flex; align-items: center; gap: var(--space-3);">
+                    <div style="width: 44px; height: 44px; border-radius: var(--radius-lg); background: var(--color-primary-subtle); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                      <i data-lucide="package" style="width:20px; height:20px; color:var(--color-primary);"></i>
+                    </div>
+                    <div style="flex: 1; min-width: 0;">
+                      <p style="font-size: var(--font-size-base); font-weight: var(--font-weight-semibold); margin-bottom: 3px;">Beras Medium 50kg</p>
+                      <p style="font-size: var(--font-size-sm); color: var(--color-foreground-muted); margin-bottom: 4px;">50 Karung</p>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0;">
+                      <span class="badge badge-primary">MENUNGGU</span>
+                      <i data-lucide="chevron-right" style="width:15px; height:15px; color:var(--color-border-strong);"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <nav class="bottom-nav">
+              <div class="nav-item active"><i data-lucide="home" style="width:24px; height:24px; margin-bottom:2px;"></i><span>Home</span></div>
+              <div class="nav-item"><i data-lucide="message-square" style="width:24px; height:24px; margin-bottom:2px;"></i><span>Pesan</span></div>
+              <div class="nav-item"><i data-lucide="clipboard-list" style="width:24px; height:24px; margin-bottom:2px;"></i><span>Forum</span></div>
+              <div class="nav-item"><i data-lucide="user" style="width:24px; height:24px; margin-bottom:2px;"></i><span>Profil</span></div>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. CREATE REQUEST -->
+    <div class="screen-preview">
+      <div class="screen-label">4. BUAT REQUEST</div>
+      <div class="mock-phone">
+        <div id="root">
+          <div class="screen-container">
+            <header class="header">
+              <div style="display: flex; align-items: center; gap: var(--space-3);">
+                <button class="header-btn" style="border: 1px solid var(--color-border);"><i data-lucide="arrow-left" style="width:18px; height:18px;"></i></button>
+                <span style="font-size: var(--font-size-md); font-weight: var(--font-weight-bold);">Buat Request Baru</span>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <img src="https://i.pravatar.cc/150?img=11" class="avatar avatar-sm" style="border: 2px solid var(--color-border);">
+              </div>
+            </header>
+            <div class="scroll-content" style="padding: var(--space-4);">
+              <form style="display: flex; flex-direction: column; gap: var(--space-4);">
+                <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+                  <label style="font-size: var(--font-size-sm); font-weight: var(--font-weight-medium);">Nama Toko</label>
+                  <input type="text" class="input" value="Toko Sembako Maju">
+                </div>
+                <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+                  <label style="font-size: var(--font-size-sm); font-weight: var(--font-weight-medium);">Judul Request</label>
+                  <input type="text" class="input" placeholder="Contoh: Beras Pandan Wangi 50kg">
+                </div>
+                <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+                  <label style="font-size: var(--font-size-sm); font-weight: var(--font-weight-medium);">Jumlah / Satuan</label>
+                  <input type="text" class="input" placeholder="Contoh: 50 karung">
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-2);">
+                  <input type="checkbox" style="width: 16px; height: 16px; accent-color: var(--color-primary);">
+                  <label style="font-size: var(--font-size-sm); font-weight: var(--font-weight-medium);">Tandai sebagai Urgent</label>
+                </div>
+                <button class="btn btn-primary btn-lg" style="margin-top: var(--space-4);">Kirim Request ke Forum</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. REQUEST DETAIL (MENUNGGU) -->
+    <div class="screen-preview">
+      <div class="screen-label">5. DETAIL REQUEST</div>
+      <div class="mock-phone">
+        <div id="root">
+          <div class="screen-container">
+            <header class="header">
+              <div style="display: flex; align-items: center; gap: var(--space-3);">
+                <button class="header-btn" style="border: 1px solid var(--color-border);"><i data-lucide="arrow-left" style="width:18px; height:18px;"></i></button>
+                <span style="font-size: var(--font-size-md); font-weight: var(--font-weight-bold);">Detail Request</span>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button class="header-btn" style="border: 1px solid var(--color-border);"><i data-lucide="share-2" style="width:18px; height:18px;"></i></button>
+                <img src="https://i.pravatar.cc/150?img=11" class="avatar avatar-sm" style="border: 2px solid var(--color-border);">
+              </div>
+            </header>
+            <div class="scroll-content" style="display: flex; flex-direction: column;">
+              <div style="padding: 16px 20px 0;">
+                <div class="card" style="margin-bottom: 16px; border-color: var(--color-border); box-shadow: var(--shadow-sm);">
+                  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                    <div style="display: flex; gap: 12px;">
+                      <div style="width: 44px; height: 44px; border-radius: var(--radius-lg); background: var(--color-primary-subtle); display: flex; align-items: center; justify-content: center;">
+                        <i data-lucide="package" style="width:20px; height:20px; color:var(--color-primary);"></i>
+                      </div>
+                      <div>
+                        <p style="font-size: var(--font-size-xs); color: var(--color-foreground-muted); margin-bottom: 2px;">Toko Sembako Maju</p>
+                        <p style="font-size: var(--font-size-md); font-weight: var(--font-weight-bold); line-height: 1.2;">Beras Medium 50kg</p>
+                      </div>
+                    </div>
+                    <span class="badge badge-warning">MENUNGGU</span>
+                  </div>
+                  <button class="btn btn-primary" style="background: var(--color-success); border: none; height: 38px;">
+                    <i data-lucide="check" style="width:16px; height:16px;"></i> Selesaikan Request
+                  </button>
+                </div>
+              </div>
+              <div class="chat-messages" style="flex: 1; padding: 16px 20px;">
+                <div class="chat-bubble-row other">
+                  <div class="chat-sender-name">Supplier Beras Jaya</div>
+                  <div class="chat-bubble bubble-other">Halo, kami bisa supply 50 karung.</div>
+                  <div class="chat-time">14:05</div>
+                </div>
+                <div class="chat-bubble-row me">
+                  <div class="chat-bubble bubble-me">Bisa dikirim kapan ya?</div>
+                  <div class="chat-time">14:06</div>
+                </div>
+              </div>
+              <div class="chat-input-bar">
+                <button class="chat-template-btn"><i data-lucide="zap" style="width:16px; height:16px;"></i></button>
+                <input class="chat-input" placeholder="Balas supplier..." value="">
+                <button class="chat-send-btn"><i data-lucide="send" style="width:16px; height:16px;"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. SUPPLIER FORUM -->
+    <div class="screen-preview">
+      <div class="screen-label">6. FORUM SUPPLIER</div>
+      <div class="mock-phone">
+        <div id="root">
+          <div class="screen-container">
+            <header class="header">
+              <div style="display: flex; align-items: center; gap: var(--space-3);">
+                <button class="header-btn" style="border: 1px solid var(--color-border);"><i data-lucide="menu" style="width:18px; height:18px; stroke-width:2px;"></i></button>
+                <span style="font-size: var(--font-size-xl); font-weight: var(--font-weight-extrabold); color: var(--color-primary); letter-spacing: -0.02em;">Suplai<span style="color: var(--color-foreground);">.com</span></span>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button class="header-btn" style="border: 1px solid var(--color-border);"><i data-lucide="bell" style="width:18px; height:18px; stroke-width:2px;"></i></button>
+              </div>
+            </header>
+            <div class="scroll-content">
+              <div class="page-pad">
+                <div style="margin-bottom: var(--space-5);">
+                  <h1 style="font-size: var(--font-size-2xl); letter-spacing: -0.02em; margin-bottom: 4px;">Peluang Suplai</h1>
+                  <p style="font-size: var(--font-size-sm); color: var(--color-foreground-muted); line-height: var(--leading-relaxed);">Temukan UMKM yang membutuhkan stok barang Anda.</p>
+                </div>
+                
+                <div class="search-input-wrap">
+                  <i data-lucide="search" class="input-icon-left" style="width:18px; height:18px;"></i>
+                  <input type="text" class="input" placeholder="Cari beras, sayur, dll...">
+                </div>
+
+                <div class="chip-scroll">
+                  <div class="chip active">Semua Kategori</div>
+                  <div class="chip">Sembako</div>
+                  <div class="chip">Sayur & Buah</div>
+                  <div class="chip">Daging</div>
+                </div>
+
+                <div style="display: flex; flexDirection: column; gap: var(--space-4);">
+                  <div class="card" style="padding: var(--space-4); border: 1.5px solid var(--color-border); box-shadow: var(--shadow-sm);">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                      <div style="display: flex; gap: 12px;">
+                        <div style="width: 44px; height: 44px; border-radius: var(--radius-lg); background: var(--color-warning-bg); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                          <i data-lucide="utensils" style="width:20px; height:20px; color:var(--color-warning);"></i>
+                        </div>
+                        <div>
+                          <p style="font-size: var(--font-size-xs); color: var(--color-foreground-muted); margin-bottom: 2px;">Toko Sembako Maju</p>
+                          <p style="font-size: var(--font-size-base); font-weight: var(--font-weight-bold); line-height: 1.2;">Sayur Bayam Segar</p>
+                        </div>
+                      </div>
+                      <span class="badge badge-warning">URGENT</span>
+                    </div>
+                    
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;">
+                      <span class="badge badge-neutral" style="gap: 4px; padding: 4px 10px;"><i data-lucide="box" style="width:12px; height:12px;"></i> 200 Ikat</span>
+                      <span class="badge badge-neutral" style="gap: 4px; padding: 4px 10px;"><i data-lucide="map-pin" style="width:12px; height:12px;"></i> Tanah Abang</span>
+                    </div>
+
+                    <div style="display: flex; gap: var(--space-3);">
+                      <button class="btn btn-primary" style="flex: 1; border-radius: 10px; background: #006D44;"><i data-lucide="message-circle" style="width:16px; height:16px;"></i> In-App Chat</button>
+                      <button class="btn bookmark-btn" style="width: 44px; border-radius: 10px; border: 1px solid #E5E7EB; background: #ffffff; padding: 0;"><i data-lucide="bookmark" style="width:18px; height:18px; color: #6B7280;"></i></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <nav class="bottom-nav">
+              <div class="nav-item"><i data-lucide="home" style="width:24px; height:24px; margin-bottom:2px;"></i><span>Home</span></div>
+              <div class="nav-item active"><i data-lucide="search" style="width:24px; height:24px; margin-bottom:2px;"></i><span>Peluang</span></div>
+              <div class="nav-item"><i data-lucide="user" style="width:24px; height:24px; margin-bottom:2px;"></i><span>Profil</span></div>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. PROFILE MENU -->
+    <div class="screen-preview">
+      <div class="screen-label">7. PROFILE & SETTINGS</div>
+      <div class="mock-phone">
+        <div id="root">
+          <div class="screen-container">
+            <div style="background: #ffffff; padding: 32px 20px 24px; border-bottom: 1px solid var(--color-border);">
+              <div style="display: flex; align-items: center; gap: 16px;">
+                <img src="https://i.pravatar.cc/150?img=11" class="avatar avatar-xl" style="border: 2px solid #fff; box-shadow: var(--shadow-sm);">
+                <div>
+                  <h1 style="font-size: 20px; font-weight: var(--font-weight-bold); letter-spacing: -0.01em; margin-bottom: 4px;">Budi Santoso</h1>
+                  <p style="font-size: var(--font-size-sm); color: var(--color-foreground-muted); margin-bottom: 8px;">Pemilik UMKM</p>
+                  <span class="badge badge-success" style="background: var(--color-success-bg); color: var(--color-success); border-radius: 20px; padding: 4px 10px;"><i data-lucide="check-circle" style="width:12px; height:12px;"></i> Platinum Member</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="scroll-content">
+              <div class="page-pad">
+                <div class="stat-grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 24px;">
+                  <div class="stat-card" style="background: var(--color-primary-subtle); border-color: var(--color-primary-muted);">
+                    <p class="stat-label" style="color: var(--color-primary);">TOTAL PESANAN</p>
+                    <p class="stat-value primary">1,284</p>
+                  </div>
+                  <div class="stat-card" style="border: 1px solid var(--color-border);">
+                    <p class="stat-label">RATING UMKM</p>
+                    <p class="stat-value" style="display: flex; align-items: center; gap: 4px;">4.9 <i data-lucide="star" style="width:20px; height:20px; color:var(--color-warning); fill:var(--color-warning);"></i></p>
+                  </div>
+                </div>
+
+                <p style="font-size: 11px; font-weight: var(--font-weight-bold); color: var(--color-foreground-subtle); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px;">PENGATURAN AKUN</p>
+                
+                <div class="card" style="padding: 0; margin-bottom: var(--space-6); overflow: hidden; border: 1px solid var(--color-border); box-shadow: none;">
+                  <div class="list-item">
+                    <div class="list-icon" style="background: transparent;"><i data-lucide="user" style="width:20px; height:20px; color:var(--color-primary);"></i></div>
+                    <span style="flex: 1; font-weight: var(--font-weight-medium);">Informasi Akun</span>
+                    <i data-lucide="chevron-right" style="width:16px; height:16px; color:var(--color-border-strong);"></i>
+                  </div>
+                  <div class="list-item">
+                    <div class="list-icon" style="background: transparent;"><i data-lucide="map-pin" style="width:20px; height:20px; color:var(--color-primary);"></i></div>
+                    <span style="flex: 1; font-weight: var(--font-weight-medium);">Alamat Pengiriman</span>
+                    <i data-lucide="chevron-right" style="width:16px; height:16px; color:var(--color-border-strong);"></i>
+                  </div>
+                  <div class="list-item">
+                    <div class="list-icon" style="background: transparent;"><i data-lucide="credit-card" style="width:20px; height:20px; color:var(--color-primary);"></i></div>
+                    <span style="flex: 1; font-weight: var(--font-weight-medium);">Metode Pembayaran</span>
+                    <i data-lucide="chevron-right" style="width:16px; height:16px; color:var(--color-border-strong);"></i>
+                  </div>
+                  <div class="list-item">
+                    <div class="list-icon" style="background: transparent;"><i data-lucide="shield" style="width:20px; height:20px; color:var(--color-primary);"></i></div>
+                    <span style="flex: 1; font-weight: var(--font-weight-medium);">Keamanan Akun</span>
+                    <i data-lucide="chevron-right" style="width:16px; height:16px; color:var(--color-border-strong);"></i>
+                  </div>
+                  <div class="list-item" style="border-bottom: none;">
+                    <div class="list-icon" style="background: transparent;"><i data-lucide="help-circle" style="width:20px; height:20px; color:var(--color-primary);"></i></div>
+                    <span style="flex: 1; font-weight: var(--font-weight-medium);">Pusat Bantuan</span>
+                    <i data-lucide="chevron-right" style="width:16px; height:16px; color:var(--color-border-strong);"></i>
+                  </div>
+                </div>
+
+                <button class="btn btn-danger" style="border-radius: 12px;"><i data-lucide="log-out" style="width:18px; height:18px;"></i> Keluar dari Akun</button>
+              </div>
+            </div>
+            <nav class="bottom-nav">
+              <div class="nav-item"><i data-lucide="home" style="width:24px; height:24px; margin-bottom:2px;"></i><span>Home</span></div>
+              <div class="nav-item"><i data-lucide="message-square" style="width:24px; height:24px; margin-bottom:2px;"></i><span>Pesan</span></div>
+              <div class="nav-item"><i data-lucide="clipboard-list" style="width:24px; height:24px; margin-bottom:2px;"></i><span>Forum</span></div>
+              <div class="nav-item active"><i data-lucide="user" style="width:24px; height:24px; margin-bottom:2px;"></i><span>Profil</span></div>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. METODE PEMBAYARAN -->
+    <div class="screen-preview">
+      <div class="screen-label">8. METODE PEMBAYARAN</div>
+      <div class="mock-phone">
+        <div id="root">
+          <div class="screen-container">
+            <header class="header">
+              <div style="display: flex; align-items: center; gap: var(--space-3);">
+                <button class="header-btn" style="border: 1px solid var(--color-border);"><i data-lucide="arrow-left" style="width:18px; height:18px;"></i></button>
+                <span style="font-size: var(--font-size-md); font-weight: var(--font-weight-bold);">Metode Pembayaran</span>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <img src="https://i.pravatar.cc/150?img=11" class="avatar avatar-sm" style="border: 2px solid var(--color-border);">
+              </div>
+            </header>
+            <div class="scroll-content" style="padding: var(--space-4);">
+              <div class="card" style="padding: 16px; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; border-color: var(--color-primary); background: var(--color-primary-subtle);">
+                <div style="width: 40px; height: 40px; background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--color-primary);">BCA</div>
+                <div style="flex: 1;">
+                  <p class="font-bold" style="color: var(--color-primary);">Bank Central Asia</p>
+                  <p class="text-sm" style="color: var(--color-primary);">**** 1234 a/n Budi Santoso</p>
+                </div>
+                <span class="badge badge-primary">Utama</span>
+              </div>
+              <button class="btn btn-outline" style="border-radius: 12px; width: 100%;">
+                <i data-lucide="plus" style="width:18px; height:18px;"></i> Tambah Rekening Bank
+              </button>
+              <button class="btn btn-outline" style="border-radius: 12px; width: 100%; margin-top: 12px;">
+                <i data-lucide="plus" style="width:18px; height:18px;"></i> Tambah E-Wallet
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. KEAMANAN AKUN -->
+    <div class="screen-preview">
+      <div class="screen-label">9. KEAMANAN AKUN</div>
+      <div class="mock-phone">
+        <div id="root">
+          <div class="screen-container">
+            <header class="header">
+              <div style="display: flex; align-items: center; gap: var(--space-3);">
+                <button class="header-btn" style="border: 1px solid var(--color-border);"><i data-lucide="arrow-left" style="width:18px; height:18px;"></i></button>
+                <span style="font-size: var(--font-size-md); font-weight: var(--font-weight-bold);">Keamanan Akun</span>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <img src="https://i.pravatar.cc/150?img=11" class="avatar avatar-sm" style="border: 2px solid var(--color-border);">
+              </div>
+            </header>
+            <div class="scroll-content" style="padding: var(--space-4);">
+              <h2 style="font-size: var(--font-size-lg); margin-bottom: 16px;">Ganti Kata Sandi</h2>
+              <form style="display: flex; flex-direction: column; gap: var(--space-4);">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label">Kata Sandi Saat Ini</label>
+                  <input type="password" class="input" placeholder="••••••••">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label">Kata Sandi Baru</label>
+                  <input type="password" class="input" placeholder="••••••••">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label">Konfirmasi Kata Sandi Baru</label>
+                  <input type="password" class="input" placeholder="••••••••">
+                </div>
+                <button class="btn btn-primary" style="margin-top: 8px;">Simpan Perubahan</button>
+              </form>
+              <div class="divider"></div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <p style="font-weight: bold;">Autentikasi Dua Langkah (2FA)</p>
+                  <p style="font-size: var(--font-size-sm); color: var(--color-foreground-muted);">Tingkatkan keamanan akun Anda.</p>
+                </div>
+                <div style="width: 40px; height: 24px; background: var(--color-border-strong); border-radius: 12px; position: relative;">
+                  <div style="width: 20px; height: 20px; background: white; border-radius: 50%; position: absolute; top: 2px; left: 2px;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. PUSAT BANTUAN -->
+    <div class="screen-preview">
+      <div class="screen-label">10. PUSAT BANTUAN</div>
+      <div class="mock-phone">
+        <div id="root">
+          <div class="screen-container">
+            <header class="header">
+              <div style="display: flex; align-items: center; gap: var(--space-3);">
+                <button class="header-btn" style="border: 1px solid var(--color-border);"><i data-lucide="arrow-left" style="width:18px; height:18px;"></i></button>
+                <span style="font-size: var(--font-size-md); font-weight: var(--font-weight-bold);">Pusat Bantuan</span>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <img src="https://i.pravatar.cc/150?img=11" class="avatar avatar-sm" style="border: 2px solid var(--color-border);">
+              </div>
+            </header>
+            <div class="scroll-content" style="padding: var(--space-4);">
+              <div class="search-input-wrap">
+                <i data-lucide="search" class="input-icon-left" style="width:18px; height:18px;"></i>
+                <input type="text" class="input" placeholder="Cari topik bantuan...">
+              </div>
+              <h2 style="font-size: var(--font-size-md); margin-bottom: 12px; color: var(--color-foreground-subtle); text-transform: uppercase;">FAQ Populer</h2>
+              <div class="card" style="padding: 0; margin-bottom: var(--space-6); overflow: hidden; border: 1px solid var(--color-border);">
+                <div class="list-item">
+                  <span style="flex: 1; font-weight: var(--font-weight-medium);">Bagaimana cara menambah supplier?</span>
+                  <i data-lucide="chevron-right" style="width:16px; height:16px; color:var(--color-border-strong);"></i>
+                </div>
+                <div class="list-item">
+                  <span style="flex: 1; font-weight: var(--font-weight-medium);">Cara membatalkan request</span>
+                  <i data-lucide="chevron-right" style="width:16px; height:16px; color:var(--color-border-strong);"></i>
+                </div>
+                <div class="list-item" style="border-bottom: none;">
+                  <span style="flex: 1; font-weight: var(--font-weight-medium);">Sistem pembayaran Suplai.com</span>
+                  <i data-lucide="chevron-right" style="width:16px; height:16px; color:var(--color-border-strong);"></i>
+                </div>
+              </div>
+              <button class="btn btn-outline" style="border-radius: 12px; width: 100%;">
+                <i data-lucide="message-circle" style="width:18px; height:18px;"></i> Hubungi Customer Service
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">UMKM</string>
+    <string name="title_activity_main">UMKM</string>
+    <string name="package_name">com.suplai.umkm</string>
+    <string name="custom_url_scheme">com.suplai.umkm</string>
+</resources>
